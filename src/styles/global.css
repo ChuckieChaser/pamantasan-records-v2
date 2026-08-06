@@ -1,5 +1,6 @@
 /* --- IMPORTS --- */
 @import './theme.css';
+@import './animation.css';
 
 /* --- GLOBAL ASSIGNMENTS --- */
 @layer base {

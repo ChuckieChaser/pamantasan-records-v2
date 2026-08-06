@@ -59,6 +59,11 @@
     --color-error-background: var(--color-rose-50);
     --color-error-border: var(--color-rose-200);
 
+    --color-info: var(--color-indigo-600);
+    --color-info-hover: var(--color-indigo-700);
+    --color-info-background: var(--color-indigo-50);
+    --color-info-border: var(--color-indigo-200);
+
     /* TYPOGRAPHY NAMESPACE */
     --font-serif: 'Fraunces', Georgia, serif;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -88,5 +93,10 @@
         --color-error-hover: var(--color-rose-400);
         --color-error-background: var(--color-rose-950);
         --color-error-border: var(--color-rose-800);
+
+        --color-info: var(--color-indigo-500);
+        --color-info-hover: var(--color-indigo-400);
+        --color-info-background: var(--color-indigo-950);
+        --color-info-border: var(--color-indigo-800);
     }
 }
