@@ -25,13 +25,8 @@ const SwitchSelection = ({
     ...props
 }) => {
     // STYLE
-    let trackStyle = SWITCH.track.inactive;
-    let thumbStyle = SWITCH.thumb.inactive;
-
-    if (isActive) {
-        trackStyle = SWITCH.track.active;
-        thumbStyle = SWITCH.thumb.active;
-    }
+    let trackStyle = isActive ? SWITCH.track.active : SWITCH.track.inactive;
+    let thumbStyle = isActive ? SWITCH.thumb.active : SWITCH.thumb.inactive;
 
     const computedWrapperClassName = `${SWITCH.wrapper} ${className}`.trim();
     const computedTrackClassName = `${SWITCH.track.normal} ${trackStyle}`.trim();

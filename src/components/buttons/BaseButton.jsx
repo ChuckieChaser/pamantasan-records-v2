@@ -23,12 +23,7 @@ const BaseButton = ({
     const isBusy = isDisabled || isLoading;
 
     // STYLE
-    let baseStyle = BASE.normal;
-
-    if (isDisabled || isLoading) {
-        baseStyle = `${BASE.normal} ${BASE.busy}`;
-    }
-
+    let baseStyle = isBusy ? `${BASE.normal} ${BASE.busy}` : BASE.normal;
     const computedClassName = `${baseStyle} ${className}`.trim();
 
     // RENDER

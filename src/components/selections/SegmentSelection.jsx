@@ -26,12 +26,7 @@ const SegmentSelection = ({
     const computedItems = items.map((item) => {
         const isActive = item.id === activeId;
 
-        let itemStyle = SEGMENT.item.inactive;
-
-        if (isActive) {
-            itemStyle = SEGMENT.item.active;
-        }
-
+        let itemStyle = isActive ? SEGMENT.item.active : SEGMENT.item.inactive;
         const computedClassName = `${SEGMENT.item.normal} ${itemStyle}`.trim();
 
         return {

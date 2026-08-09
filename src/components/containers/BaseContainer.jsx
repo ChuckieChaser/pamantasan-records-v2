@@ -1,9 +1,11 @@
 // --- CONFIGURATION ---
 const BASE = {
     header: 'flex items-start justify-between gap-4',
+
     titleWrapper: 'space-y-1',
     title: 'text-lg font-semibold tracking-tight text-text',
     description: 'text-xs text-text-muted',
+
     actionWrapper: 'shrink-0 flex items-center gap-2',
     bannerWrapper: 'w-full',
     footerWrapper: 'pt-4 border-t border-surface-border flex items-center justify-between',
@@ -18,12 +20,12 @@ const BASE = {
 
 // --- COMPONENT ---
 const BaseContainer = ({
-    background = 'surface',
     title,
     description,
     bannerContent,
     actionContent,
     footerContent,
+    background = 'surface',
     className = '',
     children,
     ...props
@@ -32,12 +34,7 @@ const BaseContainer = ({
     const hasHeader = Boolean(title || description || actionContent);
 
     // STYLE
-    let containerVariantStyle = BASE.variant.surface;
-
-    if (BASE.variant[background]) {
-        containerVariantStyle = BASE.variant[background];
-    }
-
+    let containerVariantStyle = BASE.variant[background] ?? BASE.variant.surface;
     const computedClassName = `${containerVariantStyle} ${className}`.trim();
 
     // RENDER

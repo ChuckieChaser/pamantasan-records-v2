@@ -8,12 +8,12 @@ const PANEL = {
 
 // --- COMPONENT ---
 const PanelContainer = ({
-    background = 'surface',
     title,
     description,
     bannerContent,
     actionContent,
     footerContent,
+    background = 'surface',
     className = '',
     children,
     ...props
@@ -24,12 +24,12 @@ const PanelContainer = ({
     // RENDER
     return (
         <BaseContainer
-            background={background}
             title={title}
             description={description}
             bannerContent={bannerContent}
             actionContent={actionContent}
             footerContent={footerContent}
+            background={background}
             className={computedClassName}
             {...props}
         >

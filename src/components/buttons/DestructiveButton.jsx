@@ -17,13 +17,11 @@ const DestructiveButton = ({
     className = '',
     ...props
 }) => {
+    // LOGIC
+    const isBusy = isDisabled || isLoading;
+
     // STYLE
-    let destructiveStyle = DESTRUCTIVE.normal;
-
-    if (isDisabled || isLoading) {
-        destructiveStyle = DESTRUCTIVE.busy;
-    }
-
+    let destructiveStyle = isBusy ? DESTRUCTIVE.busy : DESTRUCTIVE.normal;
     const computedClassName = `${destructiveStyle} ${className}`.trim();
 
     // RENDER

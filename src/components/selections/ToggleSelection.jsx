@@ -19,12 +19,7 @@ const ToggleSelection = ({
     ...props
 }) => {
     // STYLE
-    let toggleStyle = TOGGLE.inactive;
-
-    if (isActive) {
-        toggleStyle = TOGGLE.active;
-    }
-
+    let toggleStyle = isActive ? TOGGLE.active : TOGGLE.inactive;
     const computedClassName = `${TOGGLE.normal} ${toggleStyle} ${className}`.trim();
 
     // RENDER

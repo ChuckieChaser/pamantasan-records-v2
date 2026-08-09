@@ -91,12 +91,7 @@ const TooltipDisplay = ({
     };
 
     // STYLE
-    let tooltipStyle = TOOLTIP.popover.hidden;
-
-    if (isVisible) {
-        tooltipStyle = TOOLTIP.popover.visible;
-    }
-
+    let tooltipStyle = isVisible ? TOOLTIP.popover.visible : TOOLTIP.popover.hidden;
     const computedClassName = `${TOOLTIP.popover.normal} ${tooltipStyle} ${className}`.trim();
 
     // RENDER

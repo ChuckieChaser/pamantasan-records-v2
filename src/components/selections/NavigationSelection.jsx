@@ -26,12 +26,7 @@ const NavigationSelection = ({
     const computedItems = items.map((item) => {
         const isActive = item.id === activeId;
 
-        let itemStyle = NAVIGATION.item.inactive;
-
-        if (isActive) {
-            itemStyle = NAVIGATION.item.active;
-        }
-
+        let itemStyle = isActive ? NAVIGATION.item.active : NAVIGATION.item.inactive;
         const computedClassName = `${NAVIGATION.item.normal} ${itemStyle}`.trim();
 
         return {

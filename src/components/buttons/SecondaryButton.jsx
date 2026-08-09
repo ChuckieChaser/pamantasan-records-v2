@@ -17,13 +17,11 @@ const SecondaryButton = ({
     className = '',
     ...props
 }) => {
+    // LOGIC
+    const isBusy = isDisabled || isLoading;
+
     // STYLE
-    let secondaryStyle = SECONDARY.normal;
-
-    if (isDisabled || isLoading) {
-        secondaryStyle = SECONDARY.busy;
-    }
-
+    let secondaryStyle = isBusy ? SECONDARY.busy : SECONDARY.normal;
     const computedClassName = `${secondaryStyle} ${className}`.trim();
 
     // RENDER
