@@ -34,8 +34,8 @@ const BaseContainer = ({
     const hasHeader = Boolean(title || description || actionContent);
 
     // STYLE
-    let containerVariantStyle = BASE.variant[background] ?? BASE.variant.surface;
-    const computedClassName = `${containerVariantStyle} ${className}`.trim();
+    let variantStyle = BASE.variant[background] ?? BASE.variant.surface;
+    const computedClassName = `${variantStyle} ${className}`.trim();
 
     // RENDER
     return (

@@ -1,6 +1,6 @@
 // --- IMPORT ---
 import { useState } from 'react';
-import { MousePointer, Tag, Layout, CheckSquare, Minus } from 'lucide-react';
+import { MousePointer, Tag, Layout, CheckSquare, Minus, TextCursorInput } from 'lucide-react';
 
 import { NavigationSelection } from '../selections';
 import { PanelContainer } from '../containers';
