@@ -3,7 +3,9 @@ import BaseContainer from './BaseContainer';
 
 // --- CONFIGURATION ---
 const PANEL = {
-    normal: 'p-6 rounded-xl border border-surface-border shadow-md space-y-6'
+    wrapper: {
+        normal: 'p-6 rounded-xl border border-surface-border shadow-md space-y-6'
+    }
 };
 
 // --- COMPONENT ---
@@ -19,7 +21,7 @@ const PanelContainer = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${PANEL.normal} ${className}`.trim();
+    const computedClassName = `${PANEL.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -38,4 +40,5 @@ const PanelContainer = ({
     );
 };
 
+// --- EXPORT ---
 export default PanelContainer;

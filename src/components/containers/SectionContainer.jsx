@@ -3,7 +3,9 @@ import BaseContainer from './BaseContainer';
 
 // --- CONFIGURATION ---
 const SECTION = {
-    normal: 'p-4 space-y-4'
+    wrapper: {
+        normal: 'p-4 space-y-4'
+    }
 };
 
 // --- COMPONENT ---
@@ -19,7 +21,7 @@ const SectionContainer = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${SECTION.normal} ${className}`.trim();
+    const computedClassName = `${SECTION.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -38,4 +40,5 @@ const SectionContainer = ({
     );
 };
 
+// --- EXPORT ---
 export default SectionContainer;

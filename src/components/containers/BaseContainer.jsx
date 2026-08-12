@@ -1,20 +1,23 @@
 // --- CONFIGURATION ---
 const BASE = {
-    header: 'flex items-start justify-between gap-4',
+    wrapper: {
+        header: 'flex items-start justify-between gap-4',
+        titleWrapper: 'space-y-1',
+        actionWrapper: 'shrink-0 flex items-center gap-2',
+        bannerWrapper: 'w-full',
+        footerWrapper: 'pt-4 border-t border-surface-border flex items-center justify-between',
 
-    titleWrapper: 'space-y-1',
-    title: 'text-lg font-semibold tracking-tight text-text',
-    description: 'text-xs text-text-muted',
+        variant: {
+            surface: 'bg-surface text-text transition-all duration-300 ease-in-out',
+            background: 'bg-background text-text transition-all duration-300 ease-in-out',
+            transparent: 'bg-transparent text-text transition-all duration-300 ease-in-out',
+            none: 'text-text transition-all duration-300 ease-in-out'
+        }
+    },
 
-    actionWrapper: 'shrink-0 flex items-center gap-2',
-    bannerWrapper: 'w-full',
-    footerWrapper: 'pt-4 border-t border-surface-border flex items-center justify-between',
-
-    variant: {
-        surface: 'bg-surface text-text transition-all duration-300 ease-in-out',
-        background: 'bg-background text-text transition-all duration-300 ease-in-out',
-        transparent: 'bg-transparent text-text transition-all duration-300 ease-in-out',
-        none: 'text-text transition-all duration-300 ease-in-out'
+    text: {
+        title: 'text-lg font-semibold tracking-tight text-text',
+        description: 'text-xs text-text-muted'
     }
 };
 
@@ -34,7 +37,7 @@ const BaseContainer = ({
     const hasHeader = Boolean(title || description || actionContent);
 
     // STYLE
-    let variantStyle = BASE.variant[background] ?? BASE.variant.surface;
+    let variantStyle = BASE.wrapper.variant[background] ?? BASE.wrapper.variant.surface;
     const computedClassName = `${variantStyle} ${className}`.trim();
 
     // RENDER
@@ -44,17 +47,17 @@ const BaseContainer = ({
             {...props}
         >
             {hasHeader && (
-                <div className={BASE.header}>
+                <div className={BASE.wrapper.header}>
                     {(title || description) && (
-                        <div className={BASE.titleWrapper}>
+                        <div className={BASE.wrapper.titleWrapper}>
                             {title && (
-                                <h3 className={BASE.title}>
+                                <h3 className={BASE.text.title}>
                                     {title}
                                 </h3>
                             )}
 
                             {description && (
-                                <p className={BASE.description}>
+                                <p className={BASE.text.description}>
                                     {description}
                                 </p>
                             )}
@@ -62,7 +65,7 @@ const BaseContainer = ({
                     )}
 
                     {actionContent && (
-                        <div className={BASE.actionWrapper}>
+                        <div className={BASE.wrapper.actionWrapper}>
                             {actionContent}
                         </div>
                     )}
@@ -70,7 +73,7 @@ const BaseContainer = ({
             )}
 
             {bannerContent && (
-                <div className={BASE.bannerWrapper}>
+                <div className={BASE.wrapper.bannerWrapper}>
                     {bannerContent}
                 </div>
             )}
@@ -82,7 +85,7 @@ const BaseContainer = ({
             )}
 
             {footerContent && (
-                <div className={BASE.footerWrapper}>
+                <div className={BASE.wrapper.footerWrapper}>
                     {footerContent}
                 </div>
             )}
@@ -90,4 +93,5 @@ const BaseContainer = ({
     );
 };
 
+// --- EXPORT ---
 export default BaseContainer;

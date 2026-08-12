@@ -3,7 +3,9 @@ import BaseContainer from './BaseContainer';
 
 // --- CONFIGURATION ---
 const DROPDOWN = {
-    normal: 'p-1 rounded-lg border border-surface-border shadow-md space-y-1 z-20'
+    wrapper: {
+        normal: 'p-2 rounded-lg border border-surface-border shadow-md space-y-1 z-20'
+    }
 };
 
 // --- COMPONENT ---
@@ -19,7 +21,7 @@ const DropdownContainer = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${DROPDOWN.normal} ${className}`.trim();
+    const computedClassName = `${DROPDOWN.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -38,4 +40,5 @@ const DropdownContainer = ({
     );
 };
 
+// --- EXPORT ---
 export default DropdownContainer;

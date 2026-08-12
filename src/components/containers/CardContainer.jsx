@@ -3,7 +3,9 @@ import BaseContainer from './BaseContainer';
 
 // --- CONFIGURATION ---
 const CARD = {
-    normal: 'p-4 rounded-lg border border-surface-border shadow-sm space-y-4'
+    wrapper: {
+        normal: 'p-4 rounded-lg border border-surface-border shadow-sm space-y-4'
+    }
 };
 
 // --- COMPONENT ---
@@ -19,7 +21,7 @@ const CardContainer = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${CARD.normal} ${className}`.trim();
+    const computedClassName = `${CARD.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -38,4 +40,5 @@ const CardContainer = ({
     );
 };
 
+// --- EXPORT ---
 export default CardContainer;
