@@ -3,7 +3,9 @@ import BaseBadge from './BaseBadge';
 
 // --- CONFIGURATION ---
 const ERROR = {
-    normal: 'bg-error-background text-error border border-error-border'
+    wrapper: {
+        normal: 'bg-error-background text-error border border-error-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -14,7 +16,7 @@ const ErrorBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${ERROR.normal} ${className}`.trim();
+    const computedClassName = `${ERROR.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -27,4 +29,5 @@ const ErrorBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default ErrorBadge;

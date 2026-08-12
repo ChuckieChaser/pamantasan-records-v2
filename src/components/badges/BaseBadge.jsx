@@ -1,6 +1,9 @@
 // --- CONFIGURATION ---
 const BASE = {
-    normal: 'inline-flex items-center justify-center h-6 px-2 py-1 rounded-md text-xs font-medium gap-1 select-none',
+    wrapper: {
+        normal: 'inline-flex items-center justify-center h-6 px-2 py-1 rounded-md text-xs font-medium gap-1 select-none'
+    },
+
     icon: 'w-3 h-3 shrink-0 flex items-center justify-center',
     text: 'inline-flex items-center justify-center'
 };
@@ -13,7 +16,7 @@ const BaseBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${BASE.normal} ${className}`.trim();
+    const computedClassName = `${BASE.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -36,4 +39,5 @@ const BaseBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default BaseBadge;

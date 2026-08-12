@@ -3,7 +3,9 @@ import BaseBadge from './BaseBadge';
 
 // --- CONFIGURATION ---
 const INFO = {
-    normal: 'bg-info-background text-info border border-info-border'
+    wrapper: {
+        normal: 'bg-info-background text-info border border-info-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -14,7 +16,7 @@ const InfoBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${INFO.normal} ${className}`.trim();
+    const computedClassName = `${INFO.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -27,4 +29,5 @@ const InfoBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default InfoBadge;

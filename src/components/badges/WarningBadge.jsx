@@ -3,7 +3,9 @@ import BaseBadge from './BaseBadge';
 
 // --- CONFIGURATION ---
 const WARNING = {
-    normal: 'bg-warning-background text-warning border border-warning-border'
+    wrapper: {
+        normal: 'bg-warning-background text-warning border border-warning-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -14,7 +16,7 @@ const WarningBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${WARNING.normal} ${className}`.trim();
+    const computedClassName = `${WARNING.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -27,4 +29,5 @@ const WarningBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default WarningBadge;

@@ -3,7 +3,9 @@ import BaseBadge from './BaseBadge';
 
 // --- CONFIGURATION ---
 const ACCENT = {
-    normal: 'bg-accent-background text-accent border border-accent-border'
+    wrapper: {
+        normal: 'bg-accent-background text-accent border border-accent-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -14,7 +16,7 @@ const AccentBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${ACCENT.normal} ${className}`.trim();
+    const computedClassName = `${ACCENT.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -27,4 +29,5 @@ const AccentBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default AccentBadge;

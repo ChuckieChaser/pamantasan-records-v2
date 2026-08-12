@@ -3,7 +3,9 @@ import BaseBadge from './BaseBadge';
 
 // --- CONFIGURATION ---
 const ROLE = {
-    normal: 'bg-surface text-text-muted border border-surface-border'
+    wrapper: {
+        normal: 'bg-surface text-text-muted border border-surface-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -14,7 +16,7 @@ const RoleBadge = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${ROLE.normal} ${className}`.trim();
+    const computedClassName = `${ROLE.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -27,4 +29,5 @@ const RoleBadge = ({
     );
 };
 
+// --- EXPORT ---
 export default RoleBadge;
