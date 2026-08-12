@@ -3,15 +3,15 @@ import { useState, useLayoutEffect } from 'react';
 
 // --- HOOK ---
 const useSmartPosition = (
-    triggerReference,
-    floatingReference,
+    trigger,
+    object,
     preferredPosition = 'top',
     alignment = 'center',
     isVisible = false
 ) => {
     // STATE
-    const [positionCoordinates, setPositionCoordinates] = useState({ positionX: 0, positionY: 0 });
-    const [actualPosition, setActualPosition] = useState(preferredPosition);
+    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const [defaultPosition, setDefaultPosition] = useState(preferredPosition);
 
     // EFFECT
     useLayoutEffect(() => {
@@ -19,101 +19,117 @@ const useSmartPosition = (
             return;
         }
 
-        if (!triggerReference.current) {
+        if (!trigger.current) {
             return;
         }
 
-        if (!floatingReference.current) {
+        if (!object.current) {
             return;
         }
 
         // HANDLER
         const handlePositionUpdate = () => {
-            const triggerRectangle = triggerReference.current.getBoundingClientRect();
-            const floatingRectangle = floatingReference.current.getBoundingClientRect();
+            const triggerRectangle = trigger.current.getBoundingClientRect();
+            const objectRectangle = object.current.getBoundingClientRect();
 
             const offsetInPixels = 8;
             const viewportWidthInPixels = window.innerWidth;
             const viewportHeightInPixels = window.innerHeight;
 
-            let computedPosition = preferredPosition;
+            // 1. Flip Logic
+            const spaceAboveInPixels = triggerRectangle.top - objectRectangle.height - offsetInPixels;
+            const spaceBelowInPixels = viewportHeightInPixels - triggerRectangle.bottom - objectRectangle.height - offsetInPixels;
+            const spaceLeftInPixels = triggerRectangle.left - objectRectangle.width - offsetInPixels;
+            const spaceRightInPixels = viewportWidthInPixels - triggerRectangle.right - objectRectangle.width - offsetInPixels;
 
-            // Collision detection
-            const spaceAboveInPixels = triggerRectangle.top - floatingRectangle.height - offsetInPixels;
-            const spaceBelowInPixels = viewportHeightInPixels - triggerRectangle.bottom - floatingRectangle.height - offsetInPixels;
-            const spaceLeftInPixels = triggerRectangle.left - floatingRectangle.width - offsetInPixels;
-            const spaceRightInPixels = viewportWidthInPixels - triggerRectangle.right - floatingRectangle.width - offsetInPixels;
-
-            if (computedPosition === 'top' && spaceAboveInPixels < 0) {
-                computedPosition = 'bottom';
-            } else if (computedPosition === 'bottom' && spaceBelowInPixels < 0) {
-                computedPosition = 'top';
-            } else if (computedPosition === 'left' && spaceLeftInPixels < 0) {
-                computedPosition = 'right';
-            } else if (computedPosition === 'right' && spaceRightInPixels < 0) {
-                computedPosition = 'left';
-            }
-
-            // Alignment helper functions
-            const calculateHorizontalAlignmentX = (alignmentType) => {
-                if (alignmentType === 'start') {
-                    return triggerRectangle.left;
-                }
-
-                if (alignmentType === 'end') {
-                    return triggerRectangle.right - floatingRectangle.width;
-                }
-
-                return triggerRectangle.left + (triggerRectangle.width / 2) - (floatingRectangle.width / 2);
+            const flipMap = {
+                top: spaceAboveInPixels < 0 ? 'bottom' : 'top',
+                bottom: spaceBelowInPixels < 0 ? 'top' : 'bottom',
+                left: spaceLeftInPixels < 0 ? 'right' : 'left',
+                right: spaceRightInPixels < 0 ? 'left' : 'right'
             };
 
-            const calculateVerticalAlignmentY = (alignmentType) => {
-                if (alignmentType === 'start') {
-                    return triggerRectangle.top;
-                }
+            const computedPosition = flipMap[preferredPosition] ?? preferredPosition;
 
-                if (alignmentType === 'end') {
-                    return triggerRectangle.bottom - floatingRectangle.height;
-                }
+            // 2. Alignment Logic
+            const spaceRightForAlignmentXInPixels = viewportWidthInPixels - triggerRectangle.left - objectRectangle.width - offsetInPixels;
+            const spaceLeftForAlignmentXInPixels = triggerRectangle.right - objectRectangle.width - offsetInPixels;
+            const spaceBelowForAlignmentYInPixels = viewportHeightInPixels - triggerRectangle.top - objectRectangle.height - offsetInPixels;
+            const spaceAboveForAlignmentYInPixels = triggerRectangle.bottom - objectRectangle.height - offsetInPixels;
 
-                return triggerRectangle.top + (triggerRectangle.height / 2) - (floatingRectangle.height / 2);
+            const alignmentFlipMapX = {
+                start: spaceRightForAlignmentXInPixels < 0 ? 'end' : 'start',
+                end: spaceLeftForAlignmentXInPixels < 0 ? 'start' : 'end',
+                center: 'center'
             };
 
-            // Coordinate calculation
-            let targetPositionX = 0;
-            let targetPositionY = 0;
+            const alignmentFlipMapY = {
+                start: spaceBelowForAlignmentYInPixels < 0 ? 'end' : 'start',
+                end: spaceAboveForAlignmentYInPixels < 0 ? 'start' : 'end',
+                center: 'center'
+            };
 
-            if (computedPosition === 'top') {
-                targetPositionX = calculateHorizontalAlignmentX(alignment);
-                targetPositionY = triggerRectangle.top - floatingRectangle.height - offsetInPixels;
-            } else if (computedPosition === 'bottom') {
-                targetPositionX = calculateHorizontalAlignmentX(alignment);
-                targetPositionY = triggerRectangle.bottom + offsetInPixels;
-            } else if (computedPosition === 'left') {
-                targetPositionX = triggerRectangle.left - floatingRectangle.width - offsetInPixels;
-                targetPositionY = calculateVerticalAlignmentY(alignment);
-            } else if (computedPosition === 'right') {
-                targetPositionX = triggerRectangle.right + offsetInPixels;
-                targetPositionY = calculateVerticalAlignmentY(alignment);
-            }
+            const axisAlignmentMap = {
+                top: alignmentFlipMapX[alignment] ?? alignment,
+                bottom: alignmentFlipMapX[alignment] ?? alignment,
+                left: alignmentFlipMapY[alignment] ?? alignment,
+                right: alignmentFlipMapY[alignment] ?? alignment
+            };
 
-            // Edge containment
-            if (computedPosition === 'top' || computedPosition === 'bottom') {
-                const minPositionX = offsetInPixels;
-                const maxPositionX = viewportWidthInPixels - floatingRectangle.width - offsetInPixels;
+            const computedAlignment = axisAlignmentMap[computedPosition] ?? alignment;
 
-                targetPositionX = Math.max(minPositionX, Math.min(targetPositionX, maxPositionX));
-            }
+            const alignmentMapX = {
+                start: triggerRectangle.left,
+                end: triggerRectangle.right - objectRectangle.width,
+                center: triggerRectangle.left + (triggerRectangle.width / 2) - (objectRectangle.width / 2)
+            };
 
-            if (computedPosition === 'left' || computedPosition === 'right') {
-                const minPositionY = offsetInPixels;
-                const maxPositionY = viewportHeightInPixels - floatingRectangle.height - offsetInPixels;
+            const alignmentMapY = {
+                start: triggerRectangle.top,
+                end: triggerRectangle.bottom - objectRectangle.height,
+                center: triggerRectangle.top + (triggerRectangle.height / 2) - (objectRectangle.height / 2)
+            };
 
-                targetPositionY = Math.max(minPositionY, Math.min(targetPositionY, maxPositionY));
-            }
+            const computedHorizontalAlignment = alignmentMapX[computedAlignment] ?? alignmentMapX.center;
+            const computedVerticalAlignment = alignmentMapY[computedAlignment] ?? alignmentMapY.center;
 
-            setPositionCoordinates({ positionX: targetPositionX, positionY: targetPositionY });
-            setActualPosition(computedPosition);
+            // 3. Coordinate Generation
+            const positionMap = {
+                top: {
+                    x: computedHorizontalAlignment,
+                    y: triggerRectangle.top - objectRectangle.height - offsetInPixels
+                },
+
+                bottom: {
+                    x: computedHorizontalAlignment,
+                    y: triggerRectangle.bottom + offsetInPixels
+                },
+
+                left: {
+                    x: triggerRectangle.left - objectRectangle.width - offsetInPixels,
+                    y: computedVerticalAlignment
+                },
+
+                right: {
+                    x: triggerRectangle.right + offsetInPixels,
+                    y: computedVerticalAlignment
+                }
+            };
+
+            let { x, y } = positionMap[computedPosition] ?? positionMap.top;
+
+            // 4. Edge Containment
+            const minX = offsetInPixels;
+            const maxX = viewportWidthInPixels - objectRectangle.width - offsetInPixels;
+            const minY = offsetInPixels;
+            const maxY = viewportHeightInPixels - objectRectangle.height - offsetInPixels;
+
+            x = Math.max(minX, Math.min(x, maxX));
+            y = Math.max(minY, Math.min(y, maxY));
+
+            // State Update
+            setPosition({ x, y });
+            setDefaultPosition(computedPosition);
         };
 
         handlePositionUpdate();
@@ -125,11 +141,19 @@ const useSmartPosition = (
             window.removeEventListener('scroll', handlePositionUpdate, true);
             window.removeEventListener('resize', handlePositionUpdate);
         };
-    }, [triggerReference, floatingReference, preferredPosition, alignment, isVisible]);
+    }, [
+        trigger,
+        object,
+        preferredPosition,
+        alignment,
+        isVisible
+    ]);
 
     // RETURN
-    return { positionCoordinates, actualPosition };
+    return {
+        position,
+        defaultPosition
+    };
 };
 
-// --- EXPORT ---
 export default useSmartPosition;
