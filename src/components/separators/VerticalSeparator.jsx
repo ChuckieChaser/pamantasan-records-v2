@@ -3,7 +3,9 @@ import BaseSeparator from './BaseSeparator';
 
 // --- CONFIGURATION ---
 const VERTICAL = {
-    normal: 'w-px h-full'
+    wrapper: {
+        normal: 'w-px'
+    }
 };
 
 // --- COMPONENT ---
@@ -12,7 +14,7 @@ const VerticalSeparator = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${VERTICAL.normal} ${className}`.trim();
+    const computedClassName = `${VERTICAL.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -23,4 +25,5 @@ const VerticalSeparator = ({
     );
 };
 
+// --- EXPORT ---
 export default VerticalSeparator;

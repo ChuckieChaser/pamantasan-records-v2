@@ -3,7 +3,9 @@ import BaseSeparator from './BaseSeparator';
 
 // --- CONFIGURATION ---
 const HORIZONTAL = {
-    normal: 'h-px w-full'
+    wrapper: {
+        normal: 'h-px'
+    }
 };
 
 // --- COMPONENT ---
@@ -12,7 +14,7 @@ const HorizontalSeparator = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${HORIZONTAL.normal} ${className}`.trim();
+    const computedClassName = `${HORIZONTAL.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -23,4 +25,5 @@ const HorizontalSeparator = ({
     );
 };
 
+// --- EXPORT ---
 export default HorizontalSeparator;

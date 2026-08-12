@@ -1,6 +1,8 @@
 // --- CONFIGURATION ---
 const BASE = {
-    normal: 'bg-surface-border shrink-0'
+    wrapper: {
+        normal: 'bg-surface-border shrink-0 self-stretch'
+    }
 };
 
 // --- COMPONENT ---
@@ -9,7 +11,7 @@ const BaseSeparator = ({
     ...props
 }) => {
     // STYLE
-    const computedClassName = `${BASE.normal} ${className}`.trim();
+    const computedClassName = `${BASE.wrapper.normal} ${className}`.trim();
 
     // RENDER
     return (
@@ -20,4 +22,5 @@ const BaseSeparator = ({
     );
 };
 
+// --- EXPORT ---
 export default BaseSeparator;
