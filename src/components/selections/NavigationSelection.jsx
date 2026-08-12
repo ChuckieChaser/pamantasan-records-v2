@@ -17,14 +17,23 @@ const NAVIGATION = {
 // --- COMPONENT ---
 const NavigationSelection = ({
     items = [],
-    activeId,
+    value,
     onSelect,
     className = '',
     ...props
 }) => {
+    // HANDLER
+    const handleSelect = (itemValue) => {
+        return () => {
+            if (onSelect) {
+                onSelect(itemValue);
+            }
+        };
+    };
+
     // STYLE
     const computedItems = items.map((item) => {
-        const isActive = item.id === activeId;
+        const isActive = item.value === value;
 
         let itemStyle = isActive ? NAVIGATION.item.active : NAVIGATION.item.inactive;
         const computedClassName = `${NAVIGATION.item.normal} ${itemStyle}`.trim();
@@ -44,8 +53,8 @@ const NavigationSelection = ({
             {computedItems.map((item) => {
                 const navigationComponent = (
                     <BaseSelection
-                        key={item.id}
-                        onClick={() => onSelect(item.id)}
+                        key={item.value}
+                        onClick={handleSelect(item.value)}
                         className={item.computedClassName}
                     >
                         {item.icon && (
@@ -59,7 +68,7 @@ const NavigationSelection = ({
                 if (item.tooltipText) {
                     return (
                         <TooltipDisplay
-                            key={item.id}
+                            key={item.value}
                             text={item.tooltipText}
                             preferredPosition={item.tooltipPosition ?? 'right'}
                         >
@@ -74,4 +83,5 @@ const NavigationSelection = ({
     );
 };
 
+// --- EXPORT ---
 export default NavigationSelection;

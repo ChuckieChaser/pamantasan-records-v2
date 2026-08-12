@@ -17,14 +17,23 @@ const SEGMENT = {
 // --- COMPONENT ---
 const SegmentSelection = ({
     items = [],
-    activeId,
+    value,
     onSelect,
     className = '',
     ...props
 }) => {
+    // HANDLER
+    const handleSelect = (itemValue) => {
+        return () => {
+            if (onSelect) {
+                onSelect(itemValue);
+            }
+        };
+    };
+
     // STYLE
     const computedItems = items.map((item) => {
-        const isActive = item.id === activeId;
+        const isActive = item.value === value;
 
         let itemStyle = isActive ? SEGMENT.item.active : SEGMENT.item.inactive;
         const computedClassName = `${SEGMENT.item.normal} ${itemStyle}`.trim();
@@ -44,8 +53,8 @@ const SegmentSelection = ({
             {computedItems.map((item) => {
                 return (
                     <BaseSelection
-                        key={item.id}
-                        onClick={() => onSelect(item.id)}
+                        key={item.value}
+                        onClick={handleSelect(item.value)}
                         className={item.computedClassName}
                     >
                         {item.icon && (
@@ -66,4 +75,5 @@ const SegmentSelection = ({
     );
 };
 
+// --- EXPORT ---
 export default SegmentSelection;

@@ -3,14 +3,14 @@ import BaseSelection from './BaseSelection';
 
 // --- CONFIGURATION ---
 const SWITCH = {
-    wrapper: 'h-9 flex items-center justify-center cursor-pointer',
-
-    track: {
+    wrapper: {
+        normal: 'h-9 flex items-center justify-center cursor-pointer'
+    },
+    input: {
         normal: 'w-12 h-6 rounded-full relative flex items-center px-1 transition-colors duration-300 ease-in-out',
         inactive: 'bg-surface-border',
         active: 'bg-accent'
     },
-
     thumb: {
         normal: 'w-5 h-5 rounded-full bg-surface shadow-sm transition-transform duration-300 ease-in-out',
         inactive: 'translate-x-0',
@@ -25,11 +25,11 @@ const SwitchSelection = ({
     ...props
 }) => {
     // STYLE
-    let trackStyle = isActive ? SWITCH.track.active : SWITCH.track.inactive;
+    let trackStyle = isActive ? SWITCH.input.active : SWITCH.input.inactive;
     let thumbStyle = isActive ? SWITCH.thumb.active : SWITCH.thumb.inactive;
 
-    const computedWrapperClassName = `${SWITCH.wrapper} ${className}`.trim();
-    const computedTrackClassName = `${SWITCH.track.normal} ${trackStyle}`.trim();
+    const computedWrapperClassName = `${SWITCH.wrapper.normal} ${className}`.trim();
+    const computedTrackClassName = `${SWITCH.input.normal} ${trackStyle}`.trim();
     const computedThumbClassName = `${SWITCH.thumb.normal} ${thumbStyle}`.trim();
 
     // RENDER
@@ -45,4 +45,5 @@ const SwitchSelection = ({
     );
 };
 
+// --- EXPORT ---
 export default SwitchSelection;
