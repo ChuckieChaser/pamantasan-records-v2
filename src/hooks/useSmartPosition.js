@@ -3,8 +3,8 @@ import { useState, useLayoutEffect } from 'react';
 
 // --- HOOK ---
 const useSmartPosition = (
-    trigger,
-    object,
+    triggerReference,
+    objectReference,
     preferredPosition = 'top',
     alignment = 'center',
     isVisible = false
@@ -19,18 +19,18 @@ const useSmartPosition = (
             return;
         }
 
-        if (!trigger.current) {
+        if (!triggerReference.current) {
             return;
         }
 
-        if (!object.current) {
+        if (!objectReference.current) {
             return;
         }
 
         // HANDLER
         const handlePositionUpdate = () => {
-            const triggerRectangle = trigger.current.getBoundingClientRect();
-            const objectRectangle = object.current.getBoundingClientRect();
+            const triggerRectangle = triggerReference.current.getBoundingClientRect();
+            const objectRectangle = objectReference.current.getBoundingClientRect();
 
             const offsetInPixels = 8;
             const viewportWidthInPixels = window.innerWidth;
@@ -116,7 +116,7 @@ const useSmartPosition = (
                 }
             };
 
-            let { x, y } = positionMap[computedPosition] ?? positionMap.top;
+            let { x: xCoordinate, y: yCoordinate } = positionMap[computedPosition] ?? positionMap.top;
 
             // 4. Edge Containment
             const minX = offsetInPixels;
@@ -124,11 +124,11 @@ const useSmartPosition = (
             const minY = offsetInPixels;
             const maxY = viewportHeightInPixels - objectRectangle.height - offsetInPixels;
 
-            x = Math.max(minX, Math.min(x, maxX));
-            y = Math.max(minY, Math.min(y, maxY));
+            xCoordinate = Math.max(minX, Math.min(xCoordinate, maxX));
+            yCoordinate = Math.max(minY, Math.min(yCoordinate, maxY));
 
             // State Update
-            setPosition({ x, y });
+            setPosition({ x: xCoordinate, y: yCoordinate });
             setDefaultPosition(computedPosition);
         };
 
@@ -142,8 +142,8 @@ const useSmartPosition = (
             window.removeEventListener('resize', handlePositionUpdate);
         };
     }, [
-        trigger,
-        object,
+        triggerReference,
+        objectReference,
         preferredPosition,
         alignment,
         isVisible
@@ -156,4 +156,5 @@ const useSmartPosition = (
     };
 };
 
+// --- EXPORT ---
 export default useSmartPosition;

@@ -3,32 +3,33 @@ import { useEffect } from 'react';
 
 // --- HOOK ---
 const useClickOutside = (
-    container,
-    callback
+    containerReference,
+    onOutsideClickCallback
 ) => {
     // EFFECT
     useEffect(() => {
-        const handleClick = (event) => {
-            if (!container.current) {
+        const handleDocumentClick = (clickEvent) => {
+            if (!containerReference.current) {
                 return;
             }
 
-            if (!container.current.contains(event.target)) {
-                callback(event);
+            if (!containerReference.current.contains(clickEvent.target)) {
+                onOutsideClickCallback(clickEvent);
             }
         };
 
-        document.addEventListener('mousedown', handleClick);
-        document.addEventListener('touchstart', handleClick);
+        document.addEventListener('mousedown', handleDocumentClick);
+        document.addEventListener('touchstart', handleDocumentClick);
 
         return () => {
-            document.removeEventListener('mousedown', handleClick);
-            document.removeEventListener('touchstart', handleClick);
+            document.removeEventListener('mousedown', handleDocumentClick);
+            document.removeEventListener('touchstart', handleDocumentClick);
         };
     }, [
-        container,
-        callback
+        containerReference,
+        onOutsideClickCallback
     ]);
 };
 
+// --- EXPORT ---
 export default useClickOutside;
