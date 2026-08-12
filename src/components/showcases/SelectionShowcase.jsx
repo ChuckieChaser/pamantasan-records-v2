@@ -24,18 +24,32 @@ const SelectionShowcase = ({
     ...props
 }) => {
     // STATE
-    const [activeNavigationId, setActiveNavigationId] = useState('home');
-    const [activeSegmentId, setActiveSegmentId] = useState('overview');
+    const [activeNavigationValue, setActiveNavigationValue] = useState('home');
+    const [activeSegmentValue, setActiveSegmentValue] = useState('overview');
     const [isSwitchActive, setIsSwitchActive] = useState(true);
     const [isToggleActive, setIsToggleActive] = useState(false);
 
+    // LOGIC
+    const navigationItems = [
+        { value: 'home', icon: <Home />, tooltipText: 'Home' },
+        { value: 'dashboard', icon: <LayoutDashboard />, tooltipText: 'Dashboard' },
+        { value: 'profile', icon: <User />, tooltipText: 'Profile' },
+        { value: 'settings', icon: <Settings />, tooltipText: 'Settings' }
+    ];
+
+    const segmentItems = [
+        { value: 'overview', label: 'Overview', icon: <Info /> },
+        { value: 'security', label: 'Security', icon: <Shield /> },
+        { value: 'notifications', label: 'Alerts', icon: <Bell /> }
+    ];
+
     // HANDLER
-    const handleNavigationSelect = (selectedId) => {
-        setActiveNavigationId(selectedId);
+    const handleNavigationSelect = (selectedValue) => {
+        setActiveNavigationValue(selectedValue);
     };
 
-    const handleSegmentSelect = (selectedId) => {
-        setActiveSegmentId(selectedId);
+    const handleSegmentSelect = (selectedValue) => {
+        setActiveSegmentValue(selectedValue);
     };
 
     const handleSwitchToggle = () => {
@@ -45,20 +59,6 @@ const SelectionShowcase = ({
     const handleToggleClick = () => {
         setIsToggleActive((previousState) => !previousState);
     };
-
-    // LOGIC
-    const navigationItems = [
-        { id: 'home', icon: <Home />, tooltipText: 'Home' },
-        { id: 'dashboard', icon: <LayoutDashboard />, tooltipText: 'Dashboard' },
-        { id: 'profile', icon: <User />, tooltipText: 'Profile' },
-        { id: 'settings', icon: <Settings />, tooltipText: 'Settings' }
-    ];
-
-    const segmentItems = [
-        { id: 'overview', label: 'Overview', icon: <Info /> },
-        { id: 'security', label: 'Security', icon: <Shield /> },
-        { id: 'notifications', label: 'Alerts', icon: <Bell /> }
-    ];
 
     // STYLE
     const computedClassName = `${SHOWCASE.grid} ${className}`.trim();
@@ -73,12 +73,12 @@ const SelectionShowcase = ({
                 <div className={SHOWCASE.group}>
                     <NavigationSelection
                         items={navigationItems}
-                        activeId={activeNavigationId}
+                        value={activeNavigationValue}
                         onSelect={handleNavigationSelect}
                     />
                     <HorizontalSeparator />
                     <p className={SHOWCASE.caption}>
-                        Active navigation item: <span className={SHOWCASE.captionHighlight}>{activeNavigationId}</span>
+                        Active navigation item: <span className={SHOWCASE.captionHighlight}>{activeNavigationValue}</span>
                     </p>
                 </div>
             </PanelContainer>
@@ -90,12 +90,12 @@ const SelectionShowcase = ({
                 <div className={SHOWCASE.group}>
                     <SegmentSelection
                         items={segmentItems}
-                        activeId={activeSegmentId}
+                        value={activeSegmentValue}
                         onSelect={handleSegmentSelect}
                     />
                     <HorizontalSeparator />
                     <p className={SHOWCASE.caption}>
-                        Active segment item: <span className={SHOWCASE.captionHighlight}>{activeSegmentId}</span>
+                        Active segment item: <span className={SHOWCASE.captionHighlight}>{activeSegmentValue}</span>
                     </p>
                 </div>
             </PanelContainer>
@@ -144,4 +144,5 @@ const SelectionShowcase = ({
     );
 };
 
+// --- EXPORT ---
 export default SelectionShowcase;

@@ -84,4 +84,5 @@ const BadgeShowcase = ({
     );
 };
 
+// --- EXPORT ---
 export default BadgeShowcase;

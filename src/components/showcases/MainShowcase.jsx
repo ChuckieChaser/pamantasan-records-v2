@@ -11,6 +11,7 @@ import BadgeShowcase from './BadgeShowcase';
 import ContainerShowcase from './ContainerShowcase';
 import SelectionShowcase from './SelectionShowcase';
 import SeparatorShowcase from './SeparatorShowcase';
+import FieldShowcase from './FieldShowcase';
 
 // --- CONFIGURATION ---
 const SHOWCASE = {
@@ -23,21 +24,22 @@ const MainShowcase = ({
     ...props
 }) => {
     // STATE
-    const [activeTabId, setActiveTabId] = useState('buttons');
-
-    // HANDLER
-    const handleTabSelect = (selectedId) => {
-        setActiveTabId(selectedId);
-    };
+    const [activeTabValue, setActiveTabValue] = useState('buttons');
 
     // LOGIC
     const navigationItems = [
-        { id: 'buttons', icon: <MousePointer />, tooltipText: 'Buttons Suite' },
-        { id: 'badges', icon: <Tag />, tooltipText: 'Badges Suite' },
-        { id: 'containers', icon: <Layout />, tooltipText: 'Containers Suite' },
-        { id: 'selections', icon: <CheckSquare />, tooltipText: 'Selections Suite' },
-        { id: 'separators', icon: <Minus />, tooltipText: 'Separators Suite' }
+        { value: 'buttons', icon: <MousePointer />, tooltipText: 'Buttons Suite' },
+        { value: 'badges', icon: <Tag />, tooltipText: 'Badges Suite' },
+        { value: 'containers', icon: <Layout />, tooltipText: 'Containers Suite' },
+        { value: 'selections', icon: <CheckSquare />, tooltipText: 'Selections Suite' },
+        { value: 'separators', icon: <Minus />, tooltipText: 'Separators Suite' },
+        { value: 'fields', icon: <TextCursorInput />, tooltipText: 'Fields Suite' }
     ];
+
+    // HANDLER
+    const handleTabSelect = (selectedValue) => {
+        setActiveTabValue(selectedValue);
+    };
 
     // STYLE
     const computedWrapperClassName = `${SHOWCASE.wrapper} ${className}`.trim();
@@ -51,7 +53,7 @@ const MainShowcase = ({
                 actionContent={
                     <NavigationSelection
                         items={navigationItems}
-                        activeId={activeTabId}
+                        value={activeTabValue}
                         onSelect={handleTabSelect}
                     />
                 }
@@ -59,27 +61,32 @@ const MainShowcase = ({
 
             <HorizontalSeparator />
 
-            {activeTabId === 'buttons' && (
+            {activeTabValue === 'buttons' && (
                 <ButtonShowcase />
             )}
 
-            {activeTabId === 'badges' && (
+            {activeTabValue === 'badges' && (
                 <BadgeShowcase />
             )}
 
-            {activeTabId === 'containers' && (
+            {activeTabValue === 'containers' && (
                 <ContainerShowcase />
             )}
 
-            {activeTabId === 'selections' && (
+            {activeTabValue === 'selections' && (
                 <SelectionShowcase />
             )}
 
-            {activeTabId === 'separators' && (
+            {activeTabValue === 'separators' && (
                 <SeparatorShowcase />
+            )}
+
+            {activeTabValue === 'fields' && (
+                <FieldShowcase />
             )}
         </div>
     );
 };
 
+// --- EXPORT ---
 export default MainShowcase;

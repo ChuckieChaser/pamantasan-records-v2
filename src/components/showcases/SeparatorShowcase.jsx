@@ -48,4 +48,5 @@ const SeparatorShowcase = ({
     );
 };
 
+// --- EXPORT ---
 export default SeparatorShowcase;
