@@ -3,8 +3,10 @@ import BaseButton from './BaseButton';
 
 // --- CONFIGURATION ---
 const PRIMARY = {
-    normal: 'bg-accent text-surface hover:bg-accent-hover active:opacity-90 cursor-pointer',
-    busy: 'bg-accent text-surface'
+    wrapper: {
+        normal: 'bg-accent text-surface hover:bg-accent-hover active:opacity-90 cursor-pointer',
+        busy: 'bg-accent text-surface'
+    }
 };
 
 // --- COMPONENT ---
@@ -21,7 +23,7 @@ const PrimaryButton = ({
     const isBusy = isDisabled || isLoading;
 
     // STYLE
-    let primaryStyle = isBusy ? PRIMARY.busy : PRIMARY.normal;
+    let primaryStyle = isBusy ? PRIMARY.wrapper.busy : PRIMARY.wrapper.normal;
     const computedClassName = `${primaryStyle} ${className}`.trim();
 
     // RENDER
@@ -38,4 +40,5 @@ const PrimaryButton = ({
     );
 };
 
+// --- EXPORT ---
 export default PrimaryButton;

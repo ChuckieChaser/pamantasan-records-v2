@@ -3,10 +3,12 @@ import { Loader2 } from 'lucide-react';
 
 // --- CONFIGURATION ---
 const BASE = {
-    normal: 'inline-flex items-center justify-center h-9 px-3 py-2 rounded-md text-sm font-medium gap-2 transition-all duration-300 ease-in-out select-none',
+    wrapper: {
+        normal: 'inline-flex items-center justify-center h-9 px-3 py-2 rounded-md text-sm font-medium gap-2 transition-all duration-300 ease-in-out select-none',
+        busy: 'cursor-not-allowed opacity-50'
+    },
     icon: 'w-4 h-4 shrink-0 flex items-center justify-center',
-    text: 'inline-flex items-center justify-center',
-    busy: 'cursor-not-allowed opacity-50'
+    text: 'inline-flex items-center justify-center'
 };
 
 // --- COMPONENT ---
@@ -23,7 +25,7 @@ const BaseButton = ({
     const isBusy = isDisabled || isLoading;
 
     // STYLE
-    let baseStyle = isBusy ? `${BASE.normal} ${BASE.busy}` : BASE.normal;
+    let baseStyle = isBusy ? `${BASE.wrapper.normal} ${BASE.wrapper.busy}` : BASE.wrapper.normal;
     const computedClassName = `${baseStyle} ${className}`.trim();
 
     // RENDER
@@ -58,4 +60,5 @@ const BaseButton = ({
     );
 };
 
+// --- EXPORT ---
 export default BaseButton;

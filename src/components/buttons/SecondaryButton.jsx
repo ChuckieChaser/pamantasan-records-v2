@@ -3,8 +3,10 @@ import BaseButton from './BaseButton';
 
 // --- CONFIGURATION ---
 const SECONDARY = {
-    normal: 'bg-surface text-text border border-surface-border hover:bg-surface-hover active:bg-surface-hover cursor-pointer',
-    busy: 'bg-surface text-text border border-surface-border'
+    wrapper: {
+        normal: 'bg-surface text-text border border-surface-border hover:bg-surface-hover active:bg-surface-hover cursor-pointer',
+        busy: 'bg-surface text-text border border-surface-border'
+    }
 };
 
 // --- COMPONENT ---
@@ -21,7 +23,7 @@ const SecondaryButton = ({
     const isBusy = isDisabled || isLoading;
 
     // STYLE
-    let secondaryStyle = isBusy ? SECONDARY.busy : SECONDARY.normal;
+    let secondaryStyle = isBusy ? SECONDARY.wrapper.busy : SECONDARY.wrapper.normal;
     const computedClassName = `${secondaryStyle} ${className}`.trim();
 
     // RENDER
@@ -38,4 +40,5 @@ const SecondaryButton = ({
     );
 };
 
+// --- EXPORT ---
 export default SecondaryButton;

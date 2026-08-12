@@ -3,8 +3,10 @@ import BaseButton from './BaseButton';
 
 // --- CONFIGURATION ---
 const DESTRUCTIVE = {
-    normal: 'bg-error text-surface hover:bg-error-hover active:opacity-90 cursor-pointer',
-    busy: 'bg-error text-surface'
+    wrapper: {
+        normal: 'bg-error text-surface hover:bg-error-hover active:opacity-90 cursor-pointer',
+        busy: 'bg-error text-surface'
+    }
 };
 
 // --- COMPONENT ---
@@ -21,7 +23,7 @@ const DestructiveButton = ({
     const isBusy = isDisabled || isLoading;
 
     // STYLE
-    let destructiveStyle = isBusy ? DESTRUCTIVE.busy : DESTRUCTIVE.normal;
+    let destructiveStyle = isBusy ? DESTRUCTIVE.wrapper.busy : DESTRUCTIVE.wrapper.normal;
     const computedClassName = `${destructiveStyle} ${className}`.trim();
 
     // RENDER
@@ -38,4 +40,5 @@ const DestructiveButton = ({
     );
 };
 
+// --- EXPORT ---
 export default DestructiveButton;
