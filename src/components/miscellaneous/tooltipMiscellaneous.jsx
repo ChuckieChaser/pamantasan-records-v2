@@ -2,15 +2,17 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
-import useSmartPosition from '../../hooks/useSmartPosition';
+import { useSmartPosition } from '../../hooks';
 
 // --- CONFIGURATION ---
 const TOOLTIP = {
-    wrapper: 'inline-flex items-center justify-center',
-    popover: {
-        normal: 'fixed px-2 py-1 rounded-md bg-surface border border-surface-border shadow-md text-xs font-medium text-text z-50 pointer-events-none transition-all duration-300 ease-in-out',
-        hidden: 'opacity-0 scale-95',
-        visible: 'opacity-100 scale-100'
+    wrapper: {
+        normal: 'inline-flex items-center justify-center',
+        popover: {
+            normal: 'fixed px-2 py-1 rounded-md bg-surface border border-surface-border shadow-md text-xs font-medium text-text z-50 pointer-events-none transition duration-300 ease-in-out',
+            hidden: 'opacity-0 scale-95',
+            visible: 'opacity-100 scale-100'
+        }
     }
 };
 
@@ -24,7 +26,7 @@ const TooltipDisplay = ({
 }) => {
     // REFERENCE
     const triggerReference = useRef(null);
-    const floatingReference = useRef(null);
+    const objectReference = useRef(null);
 
     // STATE
     const [isHovered, setIsHovered] = useState(false);
@@ -32,9 +34,9 @@ const TooltipDisplay = ({
     const [isVisible, setIsVisible] = useState(false);
 
     // HOOK
-    const { positionCoordinates } = useSmartPosition(
+    const { position } = useSmartPosition(
         triggerReference,
-        floatingReference,
+        objectReference,
         preferredPosition,
         'center',
         isMounted
@@ -91,8 +93,8 @@ const TooltipDisplay = ({
     };
 
     // STYLE
-    let tooltipStyle = isVisible ? TOOLTIP.popover.visible : TOOLTIP.popover.hidden;
-    const computedClassName = `${TOOLTIP.popover.normal} ${tooltipStyle} ${className}`.trim();
+    let tooltipStyle = isVisible ? TOOLTIP.wrapper.popover.visible : TOOLTIP.wrapper.popover.hidden;
+    const computedClassName = `${TOOLTIP.wrapper.popover.normal} ${tooltipStyle} ${className}`.trim();
 
     // RENDER
     return (
@@ -103,7 +105,7 @@ const TooltipDisplay = ({
                 onMouseLeave={handleMouseLeave}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
-                className={TOOLTIP.wrapper}
+                className={TOOLTIP.wrapper.normal}
                 {...props}
             >
                 {children}
@@ -111,11 +113,11 @@ const TooltipDisplay = ({
 
             {isMounted && createPortal(
                 <div
-                    ref={floatingReference}
+                    ref={objectReference}
                     className={computedClassName}
                     style={{
-                        left: `${positionCoordinates.positionX}px`,
-                        top: `${positionCoordinates.positionY}px`,
+                        left: `${position.x}px`,
+                        top: `${position.y}px`
                     }}
                 >
                     {text}
@@ -126,4 +128,5 @@ const TooltipDisplay = ({
     );
 };
 
+// --- EXPORT ---
 export default TooltipDisplay;
